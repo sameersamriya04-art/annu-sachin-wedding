@@ -89,7 +89,7 @@
     /* HERO — pinned, scroll-scrubbed cinematic entrance */
     const hero = $('#hero');
     const heroTl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: 'top top', end: '+=90%', pin: '.hero__pin', scrub: 0.8, anticipatePin: 1 }
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
     });
     heroTl
       .to('.hero__sky',     { yPercent: -6, scale: 1.08, ease: 'none' }, 0)
@@ -111,13 +111,12 @@
 
     /* INVITATION CARD — rises & unfolds over the pathway */
     gsap.from('[data-card]', {
-      scrollTrigger: { trigger: '#invite', start: 'top 90%', end: 'top 20%', scrub: 0.8 },
-      y: 180, rotationX: 62, z: -160, scale: 0.84, autoAlpha: 0, transformPerspective: 1400, transformOrigin: '50% 100%', ease: 'none'
+      scrollTrigger: { trigger: '#invite', start: 'top bottom' },
+      y: 70, rotationX: 24, autoAlpha: 0, transformPerspective: 1400, transformOrigin: '50% 100%', duration: 1.1, ease: 'power3.out', force3D: true
     });
     // gold light sweeping across the card as it settles
-    gsap.fromTo('.card-oval .sheen', { xPercent: -160 }, { scrollTrigger: { trigger: '[data-card]', start: 'top 65%', end: 'top 5%', scrub: 1 }, xPercent: 160, ease: 'none' });
-    gsap.to('.invite__bg', { scrollTrigger: { trigger: '#invite', start: 'top bottom', end: 'bottom top', scrub: true }, backgroundPositionY: '30%', ease: 'none' });
-    gsap.from('.card-oval > *:not(.sheen)', { scrollTrigger: { trigger: '#invite', start: 'top 95%' }, y: 18, autoAlpha: 0, stagger: 0.05, duration: 0.8 });
+    gsap.fromTo('.card-oval .sheen', { xPercent: -160 }, { scrollTrigger: { trigger: '#invite', start: 'top 70%' }, xPercent: 160, duration: 2.2, delay: 0.5, ease: 'power2.inOut' });
+    gsap.from('.card-oval > *:not(.sheen)', { scrollTrigger: { trigger: '#invite', start: 'top bottom' }, y: 14, autoAlpha: 0, stagger: 0.035, duration: 0.7 });
 
     /* GARDEN — parallax staircase transition */
     gsap.fromTo('.garden__img', { yPercent: -8, scale: 1.15 }, {
@@ -126,18 +125,17 @@
 
     /* HEARTS — pop in one by one */
     gsap.from('[data-heart]', {
-      scrollTrigger: { trigger: '.hearts', start: 'top 82%' },
-      rotationY: -140, z: -220, y: 40, scale: 0.5, autoAlpha: 0, transformPerspective: 900, transformOrigin: '50% 60%',
-      stagger: 0.16, duration: 1.4, ease: 'back.out(1.4)'
+      scrollTrigger: { trigger: '.hearts', start: 'top bottom' },
+      rotationY: -120, y: 30, scale: 0.6, autoAlpha: 0, transformPerspective: 900, transformOrigin: '50% 60%',
+      stagger: 0.12, duration: 1.1, ease: 'back.out(1.4)'
     });
 
     /* PORTRAITS — cinematic clip reveal + shine */
     $$('[data-portrait]').forEach((fig, i) => {
       const frame = $('.portrait__frame', fig);
       // turns in like the page of an album
-      gsap.fromTo(fig, { rotationY: i ? -38 : 38, z: -120, transformPerspective: 1100, transformOrigin: i ? '100% 50%' : '0% 50%' },
-        { scrollTrigger: { trigger: fig, start: 'top 95%', end: 'top 35%', scrub: 0.8 }, rotationY: 0, z: 0, ease: 'none' });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: 'top 78%' } });
+      gsap.from(fig, { scrollTrigger: { trigger: fig, start: 'top bottom' }, rotationY: i ? -22 : 22, transformPerspective: 1100, transformOrigin: '50% 50%', duration: 1.4, ease: 'power3.out', force3D: true });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: fig, start: 'top 92%' } });
       tl.from(frame, { clipPath: 'inset(50% 0 50% 0 round 50%)', autoAlpha: 0, duration: 1.2, ease: 'power3.inOut' })
         .from($('img', frame), { scale: 1.3, duration: 1.6, ease: 'power2.out' }, 0)
         .to($('.portrait__shine', fig), { x: '240%', duration: 1.2, ease: 'power1.inOut' }, 0.6)
@@ -146,8 +144,8 @@
     gsap.from('.portraits__amp', { scrollTrigger: { trigger: '.portraits__amp', start: 'top 85%' }, scale: 0, rotation: -30, duration: 1, ease: 'back.out(2)' });
 
     /* STORY frame draws in */
-    gsap.from('.story__frame', { scrollTrigger: { trigger: '#story', start: 'top 95%', end: 'top 30%', scrub: 0.8 },
-      rotationX: 48, z: -140, y: 60, autoAlpha: 0.2, transformPerspective: 1300, transformOrigin: '50% 100%', ease: 'none' });
+    gsap.from('.story__frame', { scrollTrigger: { trigger: '#story', start: 'top bottom' },
+      rotationX: 30, transformPerspective: 1300, transformOrigin: '50% 100%', duration: 1.4, ease: 'power3.out', force3D: true });
 
     /* EVENTS — slide in along the timeline */
     $$('[data-event]').forEach(ev => {
@@ -172,9 +170,9 @@
     gsap.fromTo('.finale__lake', { yPercent: 10, scale: 1.12 }, { scrollTrigger: { trigger: '#finale', start: 'top bottom', end: 'bottom bottom', scrub: true }, yPercent: 0, scale: 1, ease: 'none' });
     gsap.from('.finale__content > *', { scrollTrigger: { trigger: '#finale', start: 'top 70%' }, y: 30, autoAlpha: 0, stagger: 0.1, duration: 1 });
     gsap.from('.cd', { scrollTrigger: { trigger: '#countdown', start: 'top 88%' }, rotationX: -90, y: 30, autoAlpha: 0, transformPerspective: 600, stagger: 0.12, duration: 1, ease: 'back.out(1.6)' });
-    gsap.from('.mandap', { scrollTrigger: { trigger: '#hashtag', start: 'top 90%', end: 'top 30%', scrub: 0.8 }, rotationX: 35, transformPerspective: 1000, transformOrigin: '50% 100%', ease: 'none' });
-    gsap.from('.venue__card', { scrollTrigger: { trigger: '#venue', start: 'top 90%', end: 'top 35%', scrub: 0.8 }, rotationX: 30, z: -100, transformPerspective: 1200, transformOrigin: '50% 100%', ease: 'none' });
-    gsap.from('.rsvp__panel', { scrollTrigger: { trigger: '#rsvp', start: 'top 90%', end: 'top 30%', scrub: 0.8 }, rotationX: 28, z: -100, transformPerspective: 1200, transformOrigin: '50% 100%', ease: 'none' });
+    gsap.from('.mandap', { scrollTrigger: { trigger: '#hashtag', start: 'top bottom' }, rotationX: 26, transformPerspective: 1200, transformOrigin: '50% 100%', duration: 1.3, ease: 'power3.out', force3D: true });
+    gsap.from('.venue__card', { scrollTrigger: { trigger: '#venue', start: 'top bottom' }, rotationX: 22, transformPerspective: 1200, transformOrigin: '50% 100%', duration: 1.3, ease: 'power3.out', force3D: true });
+    gsap.from('.rsvp__panel', { scrollTrigger: { trigger: '#rsvp', start: 'top bottom' }, rotationX: 20, transformPerspective: 1200, transformOrigin: '50% 100%', duration: 1.3, ease: 'power3.out', force3D: true });
 
     /* SIGNATURE */
 
@@ -243,7 +241,7 @@
     const ctx = c.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio || 1);
     let W = 0, H = 0; const N = window.innerWidth < 700 ? 26 : 44; const P = [];
     const size = () => { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
-    size(); window.addEventListener('resize', size);
+    size(); let lastW = innerWidth; window.addEventListener('resize', () => { if (innerWidth !== lastW || innerHeight * dpr > H) { lastW = innerWidth; size(); } });
     const spawn = (p, init) => { p.x = Math.random() * W; p.y = init ? Math.random() * H : H + 10 * dpr; p.r = (0.6 + Math.random() * 1.8) * dpr; p.vy = (0.12 + Math.random() * 0.35) * dpr; p.vx = (Math.random() - .5) * 0.15 * dpr; p.ph = Math.random() * 6.28; p.sp = 0.6 + Math.random() * 1.6; return p; };
     for (let i = 0; i < N; i++) P.push(spawn({}, true));
     let lastY = window.scrollY;

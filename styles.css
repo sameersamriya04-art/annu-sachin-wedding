@@ -450,4 +450,15 @@ html.gate-open .sparkles{z-index:101}
 .cd b{display:inline-block;transform-style:preserve-3d}
 @media (prefers-reduced-motion:reduce){.foil{animation:none;background:none;color:var(--maroon)!important}.sparkles{display:none}}
 /* soft, dreamy backdrop behind the invitation card (avoids a second sharp copy of the mandir) */
-.invite__bg{filter:blur(7px) saturate(1.05);opacity:.6;transform:scale(1.08)}
+.invite__bg{background:linear-gradient(to bottom,#f7dfc6 0,rgba(247,223,198,0) 14%,rgba(246,236,216,0) 82%,var(--paper) 100%),url("assets/img/invite-backdrop.jpg") center 40%/cover no-repeat,#f3e6cf;opacity:.75}
+
+/* steady heights: the mobile address bar sliding in/out no longer resizes sections mid-scroll */
+.garden{height:70vh;height:70svh}
+.finale__content{padding-bottom:50vh;padding-bottom:50svh}
+@media (min-width:1100px){.finale__content{padding-bottom:46vh;padding-bottom:46svh}}
+.sparkles{height:100lvh}
+/* keep heavy illustrations on their own GPU layers so scrolling never re-draws them */
+.garden__img,.finale__lake,.hero__palace,.hero__aisle,.hero__sky,.invite__bg{will-change:transform;transform:translateZ(0)}
+.hero__palace,.hero__aisle{transform:translateX(-50%) translateZ(0)}
+.garden__img{transform:translate(-50%,-50%) translateZ(0)}
+.finale__lake{transform:translateX(-50%) translateZ(0)}
