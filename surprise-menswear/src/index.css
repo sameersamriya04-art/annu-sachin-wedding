@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; background: #101010; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body { @apply bg-ink font-sans text-ivory antialiased; overflow-x: clip; text-rendering: optimizeLegibility; }
+  ::selection { background: #C6A46A; color: #101010; }
+  :focus-visible { outline: 2px solid #C6A46A; outline-offset: 3px; }
+  [tabindex='-1']:focus { outline: none; }
+  img { max-width: 100%; }
+  select { border-radius: 0; }
+}
+
+@layer components {
+  .label { @apply text-[11px] font-medium uppercase tracking-label; }
+  .btn-gold, .btn-ghost {
+    @apply relative inline-flex min-h-[48px] items-center gap-2 overflow-hidden px-7 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-lux active:scale-[0.97];
+  }
+  .btn-gold { @apply bg-gold text-ink hover:bg-gold-soft hover:shadow-[0_10px_40px_-10px_rgba(198,164,106,0.7)]; }
+  .btn-ghost { @apply border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink; }
+  .btn-small { @apply inline-flex min-h-[40px] items-center justify-center gap-2 px-3 text-[10px] font-semibold uppercase tracking-wideish text-ivory transition-all duration-300 active:scale-95; }
+  .btn-icon { @apply inline-flex h-11 w-11 items-center justify-center text-ivory transition-colors duration-300 hover:text-gold active:scale-90; }
+  .badge { @apply absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-gold px-1 text-[10px] font-bold text-ink; }
+  .tag { @apply inline-flex items-center px-2 py-1 text-[9px] font-semibold uppercase tracking-wideish; }
+  .size-chip { @apply min-h-[32px] min-w-[38px] border border-white/15 px-2 text-[11px] font-medium text-ivory/80 transition-all duration-200 hover:border-ivory hover:text-ivory; }
+  .size-chip--lg { @apply min-h-[44px] min-w-[52px] px-4 text-xs; }
+  .size-chip--on { @apply border-gold bg-gold text-ink hover:text-ink; }
+  .link-underline { @apply relative inline-block; }
+  .link-underline::after { content: ''; @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-gold transition-transform duration-500 ease-lux; }
+  .link-underline:hover::after, .link-underline:focus-visible::after { @apply origin-left scale-x-100; }
+  .skip-link { @apply fixed left-4 top-4 z-[200] -translate-y-24 bg-gold px-4 py-3 text-sm font-semibold text-ink transition-transform focus:translate-y-0; }
+}
+
+@layer utilities {
+  .text-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(245, 241, 232, 0.85); }
+  .text-outline-gold { color: transparent; -webkit-text-stroke: 1.5px #C6A46A; }
+  .text-shine {
+    background: linear-gradient(100deg, #9C7F4D 20%, #F5E7C6 45%, #C6A46A 60%, #9C7F4D 80%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 5s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+}
+
+.grain {
+  pointer-events: none; position: absolute; inset: 0; opacity: 0.08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cursor-ring { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; }
+.cursor-ring span {
+  position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 9999px;
+  border: 1px solid rgba(198, 164, 106, 0.7); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), background 0.3s;
+}
+.cursor-ring.cursor--hover span { transform: scale(1.7); background: rgba(198, 164, 106, 0.12); }
+.cursor-ring.cursor--down span { transform: scale(0.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
