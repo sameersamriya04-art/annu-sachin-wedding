@@ -447,7 +447,7 @@ html.lenis,html.lenis body{height:auto}
 .sparkles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40;opacity:.85}
 html.gate-open .sparkles{z-index:101}
 /* countdown digits flip */
-.cd b{display:inline-block;transform-style:preserve-3d}
+.cd b{display:grid;place-items:center;height:auto;aspect-ratio:1;line-height:1;transform-style:preserve-3d}
 @media (prefers-reduced-motion:reduce){.foil{animation:none;background:none;color:var(--maroon)!important}.sparkles{display:none}}
 /* soft, dreamy backdrop behind the invitation card (avoids a second sharp copy of the mandir) */
 .invite__bg{background:linear-gradient(to bottom,#f7dfc6 0,rgba(247,223,198,0) 14%,rgba(246,236,216,0) 82%,var(--paper) 100%),url("assets/img/invite-backdrop.jpg") center 40%/cover no-repeat,#f3e6cf;opacity:.75}
