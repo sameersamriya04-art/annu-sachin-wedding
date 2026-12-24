@@ -235,14 +235,14 @@
     $$('.hero__names .script .w, .script-title .w, .couple-script .script, .portrait .name, .finale__names .script').forEach(el => el.classList.add('foil'));
   }
 
-  /* ---------- 2c. floating gold sparkles (canvas, very light) ---------- */
+  /* ---------- 2c. floating gold dust & falling snow (canvas, very light) ---------- */
   function initSparkles() {
     const c = $('#sparkles'); if (!c || reduceMotion) { if (c) c.remove(); return; }
     const ctx = c.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio || 1);
     let W = 0, H = 0; const N = window.innerWidth < 700 ? 26 : 44; const P = [];
     const size = () => { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
     size(); let lastW = innerWidth; window.addEventListener('resize', () => { if (innerWidth !== lastW || innerHeight * dpr > H) { lastW = innerWidth; size(); } });
-    const spawn = (p, init) => { p.x = Math.random() * W; p.y = init ? Math.random() * H : H + 10 * dpr; p.r = (0.6 + Math.random() * 1.8) * dpr; p.vy = (0.12 + Math.random() * 0.35) * dpr; p.vx = (Math.random() - .5) * 0.15 * dpr; p.ph = Math.random() * 6.28; p.sp = 0.6 + Math.random() * 1.6; return p; };
+    const spawn = (p, init) => { p.x = Math.random() * W; p.y = init ? Math.random() * H : H + 10 * dpr; p.r = (0.6 + Math.random() * 1.8) * dpr; p.vy = (0.12 + Math.random() * 0.35) * dpr; p.vx = (Math.random() - .5) * 0.15 * dpr; p.ph = Math.random() * 6.28; p.sp = 0.6 + Math.random() * 1.6; p.snow = Math.random() < .5; if (p.snow) { p.vy = -p.vy * 0.8; if (!init) p.y = -10 * dpr; } return p; };
     for (let i = 0; i < N; i++) P.push(spawn({}, true));
     let lastY = window.scrollY;
     function frame(now) {
@@ -253,7 +253,8 @@
         if (p.y < -12 * dpr || p.y > H + 14 * dpr) spawn(p, false);
         const tw = 0.35 + 0.65 * Math.abs(Math.sin(now / 1000 * p.sp + p.ph));
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `rgba(255,236,170,${0.9 * tw})`); g.addColorStop(0.35, `rgba(230,190,90,${0.45 * tw})`); g.addColorStop(1, 'rgba(230,190,90,0)');
+        if (p.snow) { g.addColorStop(0, `rgba(255,255,255,${0.95 * tw})`); g.addColorStop(0.4, `rgba(236,230,255,${0.5 * tw})`); g.addColorStop(1, 'rgba(236,230,255,0)'); }
+        else { g.addColorStop(0, `rgba(255,236,170,${0.9 * tw})`); g.addColorStop(0.35, `rgba(230,190,90,${0.45 * tw})`); g.addColorStop(1, 'rgba(230,190,90,0)'); }
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
       }
       if (!document.hidden) requestAnimationFrame(frame);
