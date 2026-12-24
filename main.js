@@ -46,7 +46,7 @@
   function makePetals() {
     if (reduceMotion) return;
     const box = $('#petals'); if (!box) return;
-    const n = window.innerWidth < 700 ? 16 : 26;
+    const n = window.innerWidth < 700 ? 8 : 20;
     for (let i = 0; i < n; i++) {
       const p = document.createElement('i');
       p.className = 'petal' + (i % 3 === 0 ? ' m' : '');
@@ -94,7 +94,7 @@
     gsap.set('.hero__text', { y: () => innerHeight * 0.42, autoAlpha: 0 });
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
     heroTl
-      .to('.hero__sky',    { yPercent: 34, scale: 1.0, ease: 'none', duration: 0.4 }, 0)            // the peaks sink, the sky rises
+      .to('.hero__sky',    { yPercent: 16, scale: 1.0, ease: 'none', duration: 0.4 }, 0)            // the peaks sink, the sky rises
       .to('.cloud--back',  { yPercent: 60, autoAlpha: 0, ease: 'none', duration: 0.35 }, 0)
       .to('.cloud--mid',   { yPercent: 70, autoAlpha: 0, ease: 'none', duration: 0.35 }, 0)
       .to('.cloud--front', { yPercent: 80, ease: 'none', duration: 0.35 }, 0)
@@ -109,7 +109,7 @@
       .to('.ridge',        { yPercent: 70, ease: 'none', duration: 0.3 }, 0.7)
       .to('.scroll-cue',   { autoAlpha: 0, duration: 0.05 }, 0);
 
-    // opening: through the gate, then glide automatically until the names have risen from the Himalaya
+    // opening: through the gate into the dawn sky — from here the guest's scrolling drives every scene
     const autoGlide = (to, ms) => new Promise(res => {
       const from = scrollY, st = performance.now(); let stop = false;
       const cancel = () => { stop = true; };
@@ -121,9 +121,7 @@
     const opening = () => {
       gsap.from('.hero__sky', { scale: 1.35, duration: 2.4, ease: 'power2.out', delay: 0.2 });
       gsap.from(['.cloud--mid', '.cloud--front'], { yPercent: -40, duration: 2.2, ease: 'power2.out', delay: 0.2 });
-      gsap.from('.scroll-cue', { autoAlpha: 0, duration: 0.8, delay: 2.4 });
-      const end = hero.offsetTop + (hero.offsetHeight - innerHeight) * 0.58;
-      setTimeout(() => { if (scrollY < 40) autoGlide(end, 4800); }, 1300);
+      gsap.from('.scroll-cue', { autoAlpha: 0, y: 20, duration: 0.8, delay: 1.2 });
     };
     const gate = $('#loader');
     if (gate && !gate.classList.contains('is-done') && $('#openInvite')) $('#openInvite').addEventListener('click', opening, { once: true });
@@ -279,11 +277,18 @@
   /* ---------- 2c. floating gold dust & falling snow (canvas, very light) ---------- */
   function initSparkles() {
     const c = $('#sparkles'); if (!c || reduceMotion) { if (c) c.remove(); return; }
-    const ctx = c.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0; const N = window.innerWidth < 700 ? 26 : 44; const P = [];
+    const ctx = c.getContext('2d'); const dpr = innerWidth < 700 ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
+    let W = 0, H = 0; const N = window.innerWidth < 700 ? 22 : 40; const P = [];
     const size = () => { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
     size(); let lastW = innerWidth; window.addEventListener('resize', () => { if (innerWidth !== lastW || innerHeight * dpr > H) { lastW = innerWidth; size(); } });
-    const spawn = (p, init) => { p.x = Math.random() * W; p.y = init ? Math.random() * H : H + 10 * dpr; p.r = (0.6 + Math.random() * 1.8) * dpr; p.vy = (0.12 + Math.random() * 0.35) * dpr; p.vx = (Math.random() - .5) * 0.15 * dpr; p.ph = Math.random() * 6.28; p.sp = 0.6 + Math.random() * 1.6; p.snow = Math.random() < .5; if (p.snow) { p.vy = -p.vy * 0.8; if (!init) p.y = -10 * dpr; } return p; };
+    // pre-rendered glow sprites (drawn once) — far cheaper than building a gradient per particle per frame
+    const sprite = (inner, mid) => { const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d');
+      const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, inner); gr.addColorStop(0.35, mid); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s; };
+    const GOLD = sprite('rgba(255,236,170,1)', 'rgba(230,190,90,.5)'), SNOW = sprite('rgba(255,255,255,1)', 'rgba(236,230,255,.55)');
+    const spawn = (p, init) => { p.x = Math.random() * W; p.r = (0.6 + Math.random() * 1.8) * dpr; p.vy = (0.12 + Math.random() * 0.35) * dpr; p.vx = (Math.random() - .5) * 0.15 * dpr;
+      p.ph = Math.random() * 6.28; p.sp = 0.6 + Math.random() * 1.6; p.snow = Math.random() < .5;
+      if (p.snow) { p.vy = -p.vy * 0.8; p.y = init ? Math.random() * H : -10 * dpr; } else p.y = init ? Math.random() * H : H + 10 * dpr; return p; };
     for (let i = 0; i < N; i++) P.push(spawn({}, true));
     let lastY = window.scrollY;
     function frame(now) {
@@ -291,13 +296,11 @@
       ctx.clearRect(0, 0, W, H);
       for (const p of P) {
         p.y -= p.vy + dy; p.x += p.vx + Math.sin(now / 1400 + p.ph) * 0.12 * dpr;
-        if (p.y < -12 * dpr || p.y > H + 14 * dpr) spawn(p, false);
-        const tw = 0.35 + 0.65 * Math.abs(Math.sin(now / 1000 * p.sp + p.ph));
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        if (p.snow) { g.addColorStop(0, `rgba(255,255,255,${0.95 * tw})`); g.addColorStop(0.4, `rgba(236,230,255,${0.5 * tw})`); g.addColorStop(1, 'rgba(236,230,255,0)'); }
-        else { g.addColorStop(0, `rgba(255,236,170,${0.9 * tw})`); g.addColorStop(0.35, `rgba(230,190,90,${0.45 * tw})`); g.addColorStop(1, 'rgba(230,190,90,0)'); }
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
+        if (p.y < -14 * dpr || p.y > H + 14 * dpr) spawn(p, false);
+        ctx.globalAlpha = 0.35 + 0.6 * Math.abs(Math.sin(now / 1000 * p.sp + p.ph));
+        const d = p.r * 8; ctx.drawImage(p.snow ? SNOW : GOLD, p.x - d / 2, p.y - d / 2, d, d);
       }
+      ctx.globalAlpha = 1;
       if (!document.hidden) requestAnimationFrame(frame);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(frame); });

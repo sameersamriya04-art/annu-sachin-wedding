@@ -644,3 +644,14 @@ html,body{overflow-x:hidden;overflow-x:clip}
 /* feet halves blend through a soft overlap instead of a hard clip edge */
 .feet__top{clip-path:none;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 54%,transparent 66%);mask-image:linear-gradient(to bottom,#000 0,#000 54%,transparent 66%)}
 .feet__bottom{clip-path:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 62%);mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 62%)}
+/* performance: soft edges are baked into the images, stars twinkle with opacity only (no full-screen repaints) */
+.ridge__img,.hero__shiv,.feet__top,.feet__bottom{-webkit-mask-image:none!important;mask-image:none!important}
+.ridge__img{filter:none}
+.hero__stars{animation:none}
+.hero__stars::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 18% 24%,#fff,transparent),radial-gradient(1px 1px at 57% 16%,#fff,transparent),radial-gradient(1.4px 1.4px at 82% 30%,#fff,transparent),radial-gradient(1px 1px at 40% 6%,#fff,transparent);animation:twinkle2 2.6s ease-in-out infinite alternate}
+@keyframes twinkle2{from{opacity:.2}to{opacity:1}}
+.hero__night,.hero__stars,.hero__moon,.ridge,.hero__shiv,.hero__text{will-change:transform,opacity}
+/* a clear scroll hint on the opening */
+.scroll-cue{bottom:max(26px,env(safe-area-inset-bottom));font-size:.72rem;letter-spacing:.24em;text-shadow:0 1px 8px rgba(40,25,70,.6)}
+.scroll-cue::after{content:"";width:14px;height:14px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);animation:cueArrow 1.4s ease-in-out infinite;margin-top:-4px}
+@keyframes cueArrow{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5}50%{transform:translateY(8px) rotate(45deg);opacity:1}}
