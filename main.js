@@ -123,6 +123,11 @@
       scrollTrigger: { trigger: '#garden', start: 'top bottom', end: 'bottom top', scrub: true }, yPercent: 8, scale: 1, ease: 'none'
     });
 
+    /* BLESSING — slow painterly zoom as Shiv–Parvati scrolls past */
+    gsap.fromTo('.blessing__img', { scale: 1.18, yPercent: -6 }, { scrollTrigger: { trigger: '#blessing', start: 'top bottom', end: 'bottom top', scrub: true }, scale: 1, yPercent: 6, ease: 'none' });
+    gsap.from('.blessing__text > *', { scrollTrigger: { trigger: '#blessing', start: 'top 60%' }, y: 26, autoAlpha: 0, stagger: 0.18, duration: 1.2, ease: 'power3.out' });
+    gsap.from('.events__art', { scrollTrigger: { trigger: '.events__art', start: 'top bottom' }, rotationY: -24, scale: .92, transformPerspective: 1100, duration: 1.4, ease: 'power3.out' });
+
     /* HEARTS — pop in one by one */
     gsap.from('[data-heart]', {
       scrollTrigger: { trigger: '.hearts', start: 'top bottom' },
