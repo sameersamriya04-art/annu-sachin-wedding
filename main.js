@@ -87,10 +87,10 @@
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     /* HERO — sticky stage, like the reel: fly over the peaks at dusk → the sky turns to a starry night →
-       a snowy peak with a trishul rises and the names rise up from behind it → Shiv–Parvati rise behind the ridge */
+       a snowy peak with a trishul rises and the names rise up from behind it → clouds sweep up into the blessing */
     const hero = $('#hero');
     gsap.set('.ridge', { yPercent: 75 });
-    gsap.set('.hero__shiv', { yPercent: 100 });
+    gsap.set('.mistveil', { yPercent: 100 });
     gsap.set('.hero__text', { y: () => innerHeight * 0.42, autoAlpha: 0 });
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
     heroTl
@@ -105,7 +105,7 @@
       .to('.hero__text',   { y: () => -innerHeight * 0.04, ease: 'none', duration: 0.27 }, 0.33)  // …and the names rise from behind it
       .to('.hero__text',   { autoAlpha: 1, ease: 'none', duration: 0.08 }, 0.36)
       .to('.hero__text',   { y: () => -innerHeight * 0.2, autoAlpha: 0, ease: 'none', duration: 0.22 }, 0.72)
-      .to('.hero__shiv',   { yPercent: 0, ease: 'none', duration: 0.38 }, 0.62)                   // Shiv–Parvati rise behind the ridge
+      .fromTo('.mistveil', { yPercent: 100 }, { yPercent: 0, ease: 'none', duration: 0.3, immediateRender: false }, 0.7)   // a sea of mist sweeps up into the blessing scene
       .to('.ridge',        { yPercent: 70, ease: 'none', duration: 0.3 }, 0.7)
       .to('.scroll-cue',   { autoAlpha: 0, duration: 0.05 }, 0);
 

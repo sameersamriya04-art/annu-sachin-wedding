@@ -655,3 +655,13 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .scroll-cue{bottom:max(26px,env(safe-area-inset-bottom));font-size:.72rem;letter-spacing:.24em;text-shadow:0 1px 8px rgba(40,25,70,.6)}
 .scroll-cue::after{content:"";width:14px;height:14px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);animation:cueArrow 1.4s ease-in-out infinite;margin-top:-4px}
 @keyframes cueArrow{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5}50%{transform:translateY(8px) rotate(45deg);opacity:1}}
+/* full-width sea of mist that rises at the end of the opening */
+.mistveil{position:absolute;left:0;right:0;bottom:0;height:130%;z-index:5;pointer-events:none;will-change:transform;transform:translateY(100%);
+  background:
+    radial-gradient(ellipse 60% 18% at 20% 12%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 55% 16% at 70% 8%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 70% 20% at 48% 16%,rgba(252,250,255,1),rgba(252,250,255,0) 72%),
+    linear-gradient(to bottom,rgba(250,247,254,0) 0,#faf7fe 22%,#f7f3fb 100%)}
+.no-gsap .mistveil{display:none}
+.mistveil{transform:none}
+.blessing::before{display:block;top:0;height:26%;background:linear-gradient(#f7f3fb,rgba(247,243,251,0));z-index:2}
