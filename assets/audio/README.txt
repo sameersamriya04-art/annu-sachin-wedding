@@ -1,2 +1,2 @@
-music.mp3: "Aaj Sajeya" (supplied by the family), starting at 0:44 and playing to the end, then looping.
+music.mp3: "Jab Zid Pe Aa Gayi Parvati" (supplied by the family), starting at 0:15 and playing to the end, then looping.
 Replace this file to change the background music.
