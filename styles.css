@@ -519,3 +519,128 @@ html.gate-open .sparkles{z-index:101}
 /* waterfall fills its section; positioned without translate so the parallax tween can't push it off-centre */
 .garden__img{top:-10%!important;left:0!important;width:100%!important;height:120%!important;transform:none;object-fit:cover;object-position:50% 50%}
 .garden__fade{background:linear-gradient(to bottom,var(--paper) 0,rgba(247,243,251,0) 14%,rgba(247,243,251,0) 82%,var(--paper) 100%)}
+
+
+/* =================== reel-style motion: gate · night flight · clouds · arch cards · glimpse =================== */
+html,body{overflow-x:hidden;overflow-x:clip}
+/* GATE — an arched temple doorway */
+.loader{overflow:hidden;background:#d9cdee}
+.gate__bg{position:absolute;inset:-6%;background:linear-gradient(rgba(70,48,120,.18),rgba(70,48,120,.05)),url("assets/img/kailash.jpg") center 60%/cover no-repeat;filter:blur(3px) saturate(1.05);transform:scale(1.04)}
+.gate__arch{position:relative;z-index:1;width:min(82vw,360px);padding:2.2rem 1.3rem 1.6rem;text-align:center;display:grid;justify-items:center;gap:.35rem;
+  border-radius:200px 200px 22px 22px/170px 170px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(246,240,253,.62));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(201,162,74,.9);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.55),inset 0 0 0 7px rgba(201,162,74,.55),0 30px 70px -20px rgba(58,40,92,.55);
+  transition:transform 1.1s cubic-bezier(.6,0,.2,1),opacity .9s ease}
+.gate__eyebrow{margin:0;color:var(--gold-3);font-size:.85rem}
+.gate__names{margin:.2rem 0 0;display:grid;line-height:.95;color:var(--maroon)}
+.gate__names .script{font-size:clamp(2.6rem,12vw,3.4rem)}
+.gate__weds{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--gold-3);margin:.1rem 0}
+.gate__bell{position:absolute;top:0;width:34px;height:60px;z-index:2;transform-origin:50% 0;animation:bell 3.2s ease-in-out infinite}
+.gate__bell svg{width:100%;height:100%}
+.gate__bell--l{left:calc(50% - min(41vw,180px) - 6px)}
+.gate__bell--r{right:calc(50% - min(41vw,180px) - 6px);animation-delay:-1.6s}
+@keyframes bell{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+.gate__moon{position:absolute;top:7%;right:12%;width:34px;height:34px;border-radius:50%;box-shadow:-8px 4px 0 0 #fffaf0;opacity:.9}
+.loader.is-done{opacity:0;visibility:hidden;transition:opacity 1s ease .25s,visibility 0s linear 1.3s}
+.loader.is-done .gate__arch{transform:scale(2.6);opacity:0}
+.loader.is-done .gate__bg{transform:scale(1.5);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+/* HERO — sticky stage, 3 screens tall */
+.hero{height:300vh;height:300svh;background:#f7f3fb}
+.hero__pin{position:sticky;top:0;height:100vh;height:100svh}
+.hero__night{position:absolute;inset:0;background:linear-gradient(180deg,#141a4f 0%,#2b2f7a 45%,rgba(80,70,150,.35) 80%,rgba(80,70,150,0) 100%);opacity:0;visibility:hidden;pointer-events:none}
+.hero__stars{position:absolute;inset:0 0 35% 0;opacity:0;visibility:hidden;pointer-events:none;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent),radial-gradient(1px 1px at 61% 12%,#fff,transparent),radial-gradient(1.3px 1.3px at 77% 26%,#fff,transparent),radial-gradient(1px 1px at 90% 9%,#fff,transparent),radial-gradient(1.2px 1.2px at 8% 40%,#fff,transparent),radial-gradient(1px 1px at 35% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 69% 44%,#fff,transparent),radial-gradient(1px 1px at 86% 36%,#fff,transparent),radial-gradient(1px 1px at 52% 4%,#fff,transparent),radial-gradient(1.2px 1.2px at 20% 30%,#fff,transparent);
+  animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(.8)}to{filter:brightness(1.3)}}
+.hero__moon{position:absolute;top:11%;right:14%;width:46px;height:46px;border-radius:50%;box-shadow:-11px 5px 0 0 #fff8e6;filter:drop-shadow(0 0 12px rgba(255,248,230,.7));opacity:0;visibility:hidden}
+.cloud{position:absolute;left:-20%;width:140%;height:auto;pointer-events:none;will-change:transform}
+.cloud--back{bottom:18%;opacity:.75}
+.cloud--mid{bottom:2%;opacity:.9}
+.cloud--front{bottom:-14%;z-index:3}
+.cloud--veil{bottom:-30%;height:140%;z-index:4;transform:translateY(100%)}
+.hero__text{z-index:2;top:22%;color:#fff}
+.hero__text::before{display:none}
+.hero__names{color:#fff;text-shadow:0 2px 22px rgba(58,40,92,.55),0 0 2px rgba(58,40,92,.35)}
+.hero__names .amp{color:#f5d78a}
+.hero__text .eyebrow,.hero__hindi,.hero__date{color:#fff;text-shadow:0 1px 10px rgba(58,40,92,.6)}
+.hero__hindi .amp-hi{color:#f5d78a}
+.scroll-cue{z-index:5;color:#fff}
+.scroll-cue i{background:linear-gradient(#fff,transparent)}
+.hero__pin::after{display:none}
+/* MIST transitions */
+.mist{position:absolute;left:-20%;width:140%;height:auto;z-index:3;pointer-events:none;will-change:transform}
+.mist--top{top:-8%;transform:scaleY(-1)}
+.mist--bottom{bottom:-10%}
+.blessing::before{display:none}
+.blessing::after{height:40%}
+.blessing__text{z-index:4;bottom:16%}
+/* EVENTS — tall gold arch cards, two to a row */
+.journey{margin-bottom:.2rem}
+.journey__sub{text-align:center;font-style:italic;color:var(--ink-soft);margin:.2rem auto 1rem;max-width:32ch}
+.timeline::before{display:none}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;align-items:stretch}
+.event{display:flex;flex-direction:column;align-items:center;padding:0;box-shadow:none!important}
+.event__icon{width:52px;height:52px;margin-bottom:-26px;z-index:2}
+.event__icon svg{width:30px;height:30px}
+.event__body{flex:1;width:100%;text-align:center;padding:38px 12px 16px;border-radius:999px 999px 18px 18px/120px 120px 18px 18px;
+  background:linear-gradient(180deg,#fffdf6 0%,#fbf3e2 55%,#f4ecfb 100%);border:2px solid #d4ad55;
+  box-shadow:inset 0 0 0 4px #fffdf6,inset 0 0 0 5px rgba(201,162,74,.55),0 18px 32px -20px rgba(74,44,125,.55);position:relative;overflow:hidden}
+.event__body::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;opacity:.5;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46 L0 30 L28 14 L44 24 L70 4 L96 26 L118 12 L142 28 L166 10 L200 30 L200 46Z' fill='%23d4ad55'/%3E%3Cpath d='M70 4 L62 12 L78 12Z M166 10 L158 18 L174 18Z' fill='%23fff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.event__body h3{font-size:1.05rem}
+.event__body h3 .hi{display:block;font-size:.85rem}
+.event__when{font-size:.8rem}
+.event__where{font-size:.68rem;margin-bottom:34px!important;position:relative;z-index:1}
+.timeline .event:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+/* GLIMPSE — flying polaroids */
+.glimpse{text-align:center;overflow:hidden}
+.glimpse__stage{position:relative;height:clamp(320px,90vw,440px);max-width:440px;margin:1.2rem auto 0;perspective:900px}
+.polaroid{position:absolute;top:8%;width:52%;margin:0;padding:8px 8px 34px;background:#fff;border-radius:4px;box-shadow:0 20px 40px -16px rgba(58,40,92,.5)}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:2px;font-size:1.5rem;color:var(--maroon)}
+.polaroid--a{left:4%;transform:rotate(-8deg)}
+.polaroid--b{right:4%;top:16%;transform:rotate(7deg)}
+.glimpse__heart{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:2.2rem;color:#c41f35;filter:drop-shadow(0 6px 10px rgba(196,31,53,.35))}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.hero__pin{position:relative}.hero__night,.hero__stars,.hero__moon,.cloud--veil{display:none}}
+/* clouds: feathered edges so the mist never shows a hard box */
+.cloud,.mist{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 38%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
+.mist--top{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}
+/* clouds v3: taller bands with an elliptical feather on every side */
+.cloud{height:36vh;height:36svh;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 60%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 60%,#000 45%,transparent 100%)}
+.cloud--back{bottom:14%;opacity:.7}
+.cloud--mid{bottom:-6%;opacity:.85}
+.cloud--front{bottom:-22%;height:44vh;height:44svh}
+.cloud--veil{height:150%;bottom:-40%;-webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 55%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 50% at 50% 55%,#000 55%,transparent 100%)}
+.mist{height:34vh;height:34svh;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
+
+
+/* =================== opening v2: names rise from behind the Himalaya =================== */
+.cloud--veil{display:none}
+.hero__sky{top:-10%;height:120%;object-position:50% 60%}
+.hero__text{top:30%;z-index:3}
+.hero__names .script{font-size:clamp(3.4rem,15vw,5.6rem)}
+.ridge{position:absolute;left:-4%;right:-4%;bottom:-2%;height:56%;z-index:4;pointer-events:none;will-change:transform}
+.ridge__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%);
+  filter:brightness(.96) saturate(.85)}
+.ridge__trishul{position:absolute;left:18%;bottom:30%;width:clamp(42px,12vw,64px);height:auto;filter:drop-shadow(0 6px 10px rgba(30,20,60,.45))}
+.hero__shiv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:3;will-change:transform;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
+.cloud--front{z-index:5}
+.scroll-cue{z-index:6}
+.blessing .mist--top{display:none}
+/* FEET scene — sticky, two halves of one painting meet */
+.feet{height:240vh;height:240svh;background:#efe8f7}
+.feet__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;will-change:transform}
+.feet__layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}
+.feet__top{clip-path:inset(0 0 40% 0);z-index:1}
+.feet__bottom{clip-path:inset(57% 0 0 0);z-index:2}
+.no-gsap .hero__shiv{display:none}
+@media (prefers-reduced-motion:reduce){.feet{height:auto}.feet__pin{position:relative}.ridge{display:none}.hero__shiv{display:none}}
+/* the sky's own colours sit behind it, so no light strip shows while it moves */
+.hero__pin{background:linear-gradient(180deg,#141a4f 0%,#4a3f8f 30%,#d9c3e6 60%,#ece4f7 100%)}
+.hero__sky{top:-22%;height:132%}
+.feet__pin{background:radial-gradient(ellipse at 50% 55%,#fff6ea,#efe2f3 70%)}
+/* feet halves blend through a soft overlap instead of a hard clip edge */
+.feet__top{clip-path:none;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 54%,transparent 66%);mask-image:linear-gradient(to bottom,#000 0,#000 54%,transparent 66%)}
+.feet__bottom{clip-path:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 62%);mask-image:linear-gradient(to bottom,transparent 0,transparent 50%,#000 62%)}

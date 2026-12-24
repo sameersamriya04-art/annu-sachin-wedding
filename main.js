@@ -86,28 +86,48 @@
     gsap.defaults({ ease: 'power2.out' });
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    /* HERO — pinned, scroll-scrubbed cinematic entrance */
+    /* HERO — sticky stage, like the reel: fly over the peaks at dusk → the sky turns to a starry night →
+       a snowy peak with a trishul rises and the names rise up from behind it → Shiv–Parvati rise behind the ridge */
     const hero = $('#hero');
-    const heroTl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-    });
+    gsap.set('.ridge', { yPercent: 75 });
+    gsap.set('.hero__shiv', { yPercent: 100 });
+    gsap.set('.hero__text', { y: () => innerHeight * 0.42, autoAlpha: 0 });
+    const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
     heroTl
-      .to('.hero__sky',     { yPercent: -6, scale: 1.08, ease: 'none' }, 0)
-      .to('.hero__palace',  { yPercent: -10, scale: 1.22, ease: 'none' }, 0)
-      .to('.hero__aisle',   { yPercent: 18, scale: 1.25, ease: 'none' }, 0)
-      .to('.hero__garland', { yPercent: -110, ease: 'none' }, 0)
-      .to('.hero__text',    { yPercent: -40, autoAlpha: 0, ease: 'none' }, 0.05)
-      .to('.scroll-cue',    { autoAlpha: 0 }, 0);
+      .to('.hero__sky',    { yPercent: 34, scale: 1.0, ease: 'none', duration: 0.4 }, 0)            // the peaks sink, the sky rises
+      .to('.cloud--back',  { yPercent: 60, autoAlpha: 0, ease: 'none', duration: 0.35 }, 0)
+      .to('.cloud--mid',   { yPercent: 70, autoAlpha: 0, ease: 'none', duration: 0.35 }, 0)
+      .to('.cloud--front', { yPercent: 80, ease: 'none', duration: 0.35 }, 0)
+      .to('.hero__night',  { autoAlpha: 0.92, ease: 'none', duration: 0.3 }, 0.08)
+      .to('.hero__stars',  { autoAlpha: 1, ease: 'none', duration: 0.25 }, 0.18)
+      .fromTo('.hero__moon', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, ease: 'none', duration: 0.25 }, 0.2)
+      .to('.ridge',        { yPercent: 0, ease: 'none', duration: 0.25 }, 0.3)                    // the snowy peak rises…
+      .to('.hero__text',   { y: () => -innerHeight * 0.04, ease: 'none', duration: 0.27 }, 0.33)  // …and the names rise from behind it
+      .to('.hero__text',   { autoAlpha: 1, ease: 'none', duration: 0.08 }, 0.36)
+      .to('.hero__text',   { y: () => -innerHeight * 0.2, autoAlpha: 0, ease: 'none', duration: 0.22 }, 0.72)
+      .to('.hero__shiv',   { yPercent: 0, ease: 'none', duration: 0.38 }, 0.62)                   // Shiv–Parvati rise behind the ridge
+      .to('.ridge',        { yPercent: 70, ease: 'none', duration: 0.3 }, 0.7)
+      .to('.scroll-cue',   { autoAlpha: 0, duration: 0.05 }, 0);
 
-    // intro (time-based, plays once on load)
-    const intro = gsap.timeline({ delay: 0.3 });
-    intro.from('.hero__garland', { yPercent: -100, duration: 1.2, ease: 'power3.out' })
-      .from('.hero__palace', { yPercent: 12, autoAlpha: 0, duration: 1.4 }, 0.1)
-      .from('.hero__aisle',  { yPercent: 25, autoAlpha: 0, duration: 1.4 }, 0.2)
-      .from('.hero__text > *', { y: 24, autoAlpha: 0, stagger: 0.12, duration: 1 }, 0.5)
-      .from('.scroll-cue', { autoAlpha: 0, duration: .8 }, 1.4);
+    // opening: through the gate, then glide automatically until the names have risen from the Himalaya
+    const autoGlide = (to, ms) => new Promise(res => {
+      const from = scrollY, st = performance.now(); let stop = false;
+      const cancel = () => { stop = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => window.addEventListener(ev, cancel, { once: true, passive: true }));
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      (function step(now) { if (stop) return res(); const t = Math.min(1, (now - st) / ms); const y = from + (to - from) * ease(t);
+        window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); t < 1 ? requestAnimationFrame(step) : res(); })(st);
+    });
+    const opening = () => {
+      gsap.from('.hero__sky', { scale: 1.35, duration: 2.4, ease: 'power2.out', delay: 0.2 });
+      gsap.from(['.cloud--mid', '.cloud--front'], { yPercent: -40, duration: 2.2, ease: 'power2.out', delay: 0.2 });
+      gsap.from('.scroll-cue', { autoAlpha: 0, duration: 0.8, delay: 2.4 });
+      const end = hero.offsetTop + (hero.offsetHeight - innerHeight) * 0.58;
+      setTimeout(() => { if (scrollY < 40) autoGlide(end, 4800); }, 1300);
+    };
+    const gate = $('#loader');
+    if (gate && !gate.classList.contains('is-done') && $('#openInvite')) $('#openInvite').addEventListener('click', opening, { once: true });
     // garland gentle sway
-    gsap.to('.hero__garland', { rotation: 0.6, transformOrigin: '50% 0', yoyo: true, repeat: -1, duration: 3, ease: 'sine.inOut' });
 
     /* INVITATION CARD — rises & unfolds over the pathway */
     gsap.from('[data-card]', {
@@ -124,9 +144,25 @@
     });
 
     /* BLESSING — slow painterly zoom as Shiv–Parvati scrolls past */
-    gsap.fromTo('.blessing__img', { scale: 1.18, yPercent: -6 }, { scrollTrigger: { trigger: '#blessing', start: 'top bottom', end: 'bottom top', scrub: true }, scale: 1, yPercent: 6, ease: 'none' });
+    gsap.fromTo('.blessing__img', { scale: 1 }, { scrollTrigger: { trigger: '#blessing', start: 'top top', end: 'bottom top', scrub: true }, scale: 1.12, yPercent: 8, ease: 'none' });
     gsap.from('.blessing__text > *', { scrollTrigger: { trigger: '#blessing', start: 'top 60%' }, y: 26, autoAlpha: 0, stagger: 0.18, duration: 1.2, ease: 'power3.out' });
     gsap.from('.events__art', { scrollTrigger: { trigger: '.events__art', start: 'top bottom' }, rotationY: -24, scale: .92, transformPerspective: 1100, duration: 1.4, ease: 'power3.out' });
+
+    /* MIST — cloud transitions drift between scenes */
+    $$('.mist').forEach(m => gsap.fromTo(m, { yPercent: m.classList.contains('mist--top') ? -20 : 30 }, { yPercent: m.classList.contains('mist--top') ? 20 : -30, ease: 'none',
+      scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+    /* GLIMPSE — photos fly in from both sides and gather */
+    const gl = gsap.timeline({ scrollTrigger: { trigger: '.glimpse__stage', start: 'top 85%' } });
+    gl.from('.polaroid--a', { x: -260, y: 120, rotation: -40, rotationY: 50, autoAlpha: 0, transformPerspective: 900, duration: 1.5, ease: 'power3.out' })
+      .from('.polaroid--b', { x: 260, y: 160, rotation: 40, rotationY: -50, autoAlpha: 0, transformPerspective: 900, duration: 1.5, ease: 'power3.out' }, 0.15)
+      .from('.glimpse__heart', { scale: 0, autoAlpha: 0, duration: 0.9, ease: 'back.out(3)' }, 1.1);
+
+    /* FEET — the lehenga and Parvati's foot come down while Shiv's hands rise to receive it */
+    const feetTl = gsap.timeline({ scrollTrigger: { trigger: '#feet', start: 'top top', end: 'bottom bottom', scrub: true } });
+    feetTl.fromTo('.feet__top', { yPercent: -42 }, { yPercent: 0, ease: 'power1.out', duration: 0.55 }, 0)
+          .fromTo('.feet__bottom', { yPercent: 48 }, { yPercent: 0, ease: 'power1.out', duration: 0.55 }, 0.12)
+          .to('.feet__pin', { scale: 1.04, ease: 'none', duration: 0.33 }, 0.67);
 
     /* HEARTS — pop in one by one */
     gsap.from('[data-heart]', {
@@ -237,7 +273,7 @@
       .observe(b, { childList: true, characterData: true, subtree: true }));
 
     // e) gold-foil shine on the script names
-    $$('.hero__names .script .w, .script-title .w, .couple-script .script, .portrait .name, .finale__names .script').forEach(el => el.classList.add('foil'));
+    $$('.script-title .w, .couple-script .script, .portrait .name, .finale__names .script').forEach(el => el.classList.add('foil'));
   }
 
   /* ---------- 2c. floating gold dust & falling snow (canvas, very light) ---------- */
